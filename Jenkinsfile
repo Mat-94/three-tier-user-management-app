@@ -2,25 +2,30 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
-                echo 'Retrieving application source code'
+                echo 'Checking out source code'
                 checkout scm
             }
         }
 
         stage('Verify Project') {
             steps {
-                echo 'Checking project structure'
-                sh 'pwd'
+                echo 'Verifying project structure'
                 sh 'ls -la'
+            }
+        }
+
+        stage('Automated Tests') {
+            steps {
+                echo 'Running backend API tests'
+                sh 'docker exec user-app-backend npm test'
             }
         }
 
         stage('Success') {
             steps {
-                echo 'First Jenkins pipeline completed successfully!'
+                echo 'All pipeline stages completed successfully!'
             }
         }
     }
