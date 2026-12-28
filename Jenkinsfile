@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         ENV_FILE = '/home/ubuntu/three-tier-user-app/.env'
-        COMPOSE_PROJECT_NAME = 'three-tier-user-app/.env'
+        COMPOSE_PROJECT_NAME = 'three-tier-user-app'
     }
 
     stages {
